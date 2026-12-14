@@ -1,0 +1,86 @@
+:root {
+  --tinta: #17212b; --suave: #56626e; --fundo: #eef1f4; --papel: #fff; --linha: #d3dae1;
+  --azul: #1f4a7a; --azul-esc: #173a61; --vermelho: #b3202e; --verde: #1d6b43;
+  --fonte: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --titulo: "Barlow Condensed", "Barlow", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --tinta: #e8edf2; --suave: #a3afbb; --fundo: #10161d; --papel: #19222c; --linha: #2e3a47;
+          --azul: #5b9bd9; --azul-esc: #7db1e6; --vermelho: #ff6b78; --verde: #5ac28a; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 400 1rem/1.5 var(--fonte); color: var(--tinta); background: var(--fundo); }
+[hidden] { display: none !important; }
+h1, h2, h3 { font-family: var(--titulo); letter-spacing: .01em; margin: 0 0 .5rem; line-height: 1.15; }
+h2 { font-size: 2rem; } h3 { font-size: 1.35rem; }
+:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+
+.topo { background: #17212b; color: #fff; }
+.poste { height: 8px; background: repeating-linear-gradient(135deg, #b3202e 0 14px, #fff 14px 28px, #1f4a7a 28px 42px, #fff 42px 56px); }
+.topo-in { max-width: 1000px; margin: 0 auto; padding: .75rem 1rem; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; justify-content: space-between; }
+.topo h1 { font-size: 1.9rem; margin: 0; }
+#menu { display: flex; flex-wrap: wrap; gap: .25rem; }
+#menu button { background: transparent; color: #fff; border: 0; border-bottom: 3px solid transparent; padding: .5rem .75rem; font: 500 1rem var(--fonte); cursor: pointer; }
+#menu button[aria-current="page"] { border-bottom-color: #fff; }
+#menu .sair { color: #ffb3ba; }
+
+main { max-width: 1000px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+.cartao { background: var(--papel); border: 1px solid var(--linha); border-radius: 8px; padding: 1.25rem; margin-bottom: 1.25rem; }
+.estreito { max-width: 460px; }
+#auth { margin: 1rem auto; }
+
+.abas { display: flex; border-bottom: 1px solid var(--linha); margin: -.25rem 0 1rem; }
+.abas button { flex: 1; background: none; border: 0; border-bottom: 3px solid transparent; padding: .6rem; font: 600 1.05rem var(--fonte); color: var(--suave); cursor: pointer; }
+.abas button[aria-selected="true"] { color: var(--tinta); border-bottom-color: var(--vermelho); }
+
+.form { display: flex; flex-direction: column; gap: .9rem; }
+.form.grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); align-items: end; }
+.form.grade h3, .form.grade .erro { grid-column: 1 / -1; }
+label { display: flex; flex-direction: column; gap: .3rem; font-weight: 500; }
+small { color: var(--suave); font-weight: 400; }
+input, select { font: inherit; color: inherit; background: var(--papel); border: 1px solid var(--linha); border-radius: 6px; padding: .6rem .7rem; min-height: 44px; width: 100%; }
+input[aria-invalid="true"] { border-color: var(--vermelho); }
+.erro { color: var(--vermelho); margin: 0; min-height: 1.25rem; font-weight: 500; }
+button { font: 600 1rem var(--fonte); min-height: 44px; border-radius: 6px; border: 1px solid var(--linha); background: var(--papel); color: var(--tinta); padding: .5rem 1rem; cursor: pointer; }
+button:disabled { opacity: .55; cursor: not-allowed; }
+button.primario { background: var(--azul); border-color: var(--azul); color: #fff; }
+button.primario:hover:not(:disabled) { background: var(--azul-esc); }
+button.perigo { background: var(--vermelho); border-color: var(--vermelho); color: #fff; }
+@media (prefers-color-scheme: dark) { button.primario, button.perigo { color: #0b1117; } }
+
+.proximo { border-left: 8px solid var(--vermelho); font-size: 1.15rem; }
+.proximo strong { font-family: var(--titulo); font-size: 1.6rem; }
+.contadores { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+.contadores .cartao { margin: 0; }
+.contadores b { display: block; font: 700 2.2rem/1 var(--titulo); }
+.grafico { display: grid; gap: .6rem; }
+.barra { display: grid; grid-template-columns: minmax(110px, 30%) 1fr auto; gap: .75rem; align-items: center; }
+.barra div { height: 22px; background: var(--azul); border-radius: 0 4px 4px 0; min-width: 4px; }
+.vazio { color: var(--suave); margin: .25rem 0; }
+
+.filtros { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .75rem; margin-bottom: 1rem; }
+.tabela-scroll { overflow-x: auto; background: var(--papel); border: 1px solid var(--linha); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: .7rem .9rem; border-bottom: 1px solid var(--linha); vertical-align: middle; }
+th { font: 600 1.05rem var(--titulo); background: var(--fundo); }
+tr:last-child td { border-bottom: 0; }
+.status { font-weight: 600; } .status.agendado { color: var(--azul); } .status.concluido { color: var(--verde); } .status.cancelado { color: var(--vermelho); }
+td .acoes { display: flex; flex-wrap: wrap; gap: .4rem; }
+td .acoes button { min-height: 40px; padding: .3rem .7rem; font-size: .95rem; }
+.paginacao { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 1rem; }
+
+/* Correcao do laudo: no celular a tabela vira lista de cartoes, sem corte lateral */
+@media (max-width: 680px) {
+  thead { position: absolute; left: -9999px; }
+  table, tbody, tr, td { display: block; width: 100%; }
+  tr { padding: .5rem 0; border-bottom: 1px solid var(--linha); }
+  td { border: 0; display: flex; justify-content: space-between; gap: 1rem; padding: .35rem .9rem; text-align: right; }
+  td::before { content: attr(data-rotulo); font-weight: 600; text-align: left; color: var(--suave); }
+}
+
+dialog { border: 1px solid var(--linha); border-radius: 8px; background: var(--papel); color: var(--tinta); max-width: 420px; padding: 1.25rem; }
+dialog::backdrop { background: rgba(10, 16, 22, .55); }
+.acoes-modal { display: flex; justify-content: flex-end; gap: .5rem; margin-top: 1rem; }
+#toast { position: fixed; left: 50%; bottom: 1.25rem; transform: translateX(-50%); display: grid; gap: .5rem; z-index: 10; width: min(92vw, 420px); }
+#toast p { margin: 0; padding: .75rem 1rem; border-radius: 6px; background: #17212b; color: #fff; border-left: 6px solid var(--verde); }
+#toast p.erro-toast { border-left-color: var(--vermelho); }

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corte Certo | Agendamentos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="poste" aria-hidden="true"></div>
+    <div class="topo-in">
+      <h1>Corte Certo</h1>
+      <nav id="menu" aria-label="Principal" hidden>
+        <button type="button" data-view="painel">Painel</button>
+        <button type="button" data-view="agendamentos">Agendamentos</button>
+        <button type="button" data-view="perfil">Perfil</button>
+        <button type="button" id="btn-sair" class="sair">Sair</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="auth" class="cartao estreito">
+      <div class="abas" role="tablist">
+        <button type="button" role="tab" data-aba="login" aria-selected="true">Entrar</button>
+        <button type="button" role="tab" data-aba="cadastro" aria-selected="false">Criar conta</button>
+      </div>
+      <form id="form-login" class="form">
+        <label>E-mail <input name="email" type="email" required autocomplete="email"></label>
+        <label>Senha <input name="senha" type="password" required autocomplete="current-password"></label>
+        <p class="erro" role="alert"></p>
+        <button class="primario" type="submit">Entrar</button>
+      </form>
+      <form id="form-cadastro" class="form" hidden>
+        <label>Nome <input name="nome" required minlength="2" maxlength="100" autocomplete="name"></label>
+        <label>E-mail <input name="email" type="email" required autocomplete="email"></label>
+        <label>Senha <input name="senha" type="password" required minlength="8" autocomplete="new-password">
+          <small>Mínimo de 8 caracteres, com letras e números.</small></label>
+        <p class="erro" role="alert"></p>
+        <button class="primario" type="submit">Criar conta</button>
+      </form>
+    </section>
+
+    <section id="painel" class="view" hidden>
+      <h2>Seu painel</h2>
+      <div class="proximo cartao" id="proximo"></div>
+      <div class="contadores" id="contadores"></div>
+      <div class="cartao">
+        <h3>Agendamentos por serviço</h3>
+        <div id="grafico" class="grafico" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="agendamentos" class="view" hidden>
+      <h2>Agendamentos</h2>
+      <form id="form-novo" class="cartao form grade">
+        <h3>Novo agendamento</h3>
+        <label>Serviço <select name="servico_id" required></select></label>
+        <label>Data e hora <input name="data_hora" type="datetime-local" step="900" required>
+          <small>Atendemos das 08h às 20h.</small></label>
+        <label>Observação (opcional) <input name="observacao" maxlength="200"></label>
+        <p class="erro" role="alert"></p>
+        <button class="primario" type="submit">Agendar</button>
+      </form>
+
+      <form id="filtros" class="filtros" role="search">
+        <label>Buscar serviço <input name="q" type="search" placeholder="Ex.: barba"></label>
+        <label>Status
+          <select name="status">
+            <option value="">Todos</option><option value="agendado">Agendado</option>
+            <option value="concluido">Concluído</option><option value="cancelado">Cancelado</option>
+          </select></label>
+        <label>Ordenar por
+          <select name="ordem">
+            <option value="data|desc">Data (mais recente)</option><option value="data|asc">Data (mais antiga)</option>
+            <option value="servico|asc">Serviço (A-Z)</option><option value="status|asc">Status</option>
+          </select></label>
+      </form>
+
+      <div class="tabela-scroll">
+        <table>
+          <thead><tr><th>Data e hora</th><th>Serviço</th><th>Valor</th><th>Status</th><th>Ações</th></tr></thead>
+          <tbody id="lista"></tbody>
+        </table>
+      </div>
+      <nav class="paginacao" aria-label="Paginação">
+        <button type="button" id="pag-ant">Anterior</button>
+        <span id="pag-info"></span>
+        <button type="button" id="pag-prox">Próxima</button>
+      </nav>
+    </section>
+
+    <section id="perfil" class="view" hidden>
+      <h2>Perfil</h2>
+      <form id="form-perfil" class="cartao form estreito">
+        <h3>Seus dados</h3>
+        <label>Nome <input name="nome" required minlength="2" maxlength="100"></label>
+        <label>E-mail <input name="email" type="email" required></label>
+        <p class="erro" role="alert"></p>
+        <button class="primario" type="submit">Salvar alterações</button>
+      </form>
+      <form id="form-senha" class="cartao form estreito">
+        <h3>Alterar senha</h3>
+        <label>Senha atual <input name="senha_atual" type="password" required autocomplete="current-password"></label>
+        <label>Nova senha <input name="nova_senha" type="password" required minlength="8" autocomplete="new-password"></label>
+        <p class="erro" role="alert"></p>
+        <button class="primario" type="submit">Alterar senha</button>
+      </form>
+    </section>
+  </main>
+
+  <dialog id="confirmar">
+    <form method="dialog">
+      <p id="confirmar-msg"></p>
+      <div class="acoes-modal">
+        <button value="cancel">Voltar</button>
+        <button value="ok" class="perigo">Confirmar</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
